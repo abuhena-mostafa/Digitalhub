@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Affiliate Dashboard - DigitalHub</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="affiliate">
+  <header class="site-header glassy">
+    <a href="index.html" class="logo">Digital<span>Hub</span></a>
+    <nav class="nav">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="library.html" class="nav-link">My Library</a>
+      <a href="affiliate.html" class="nav-link active">Affiliate</a>
+    </nav>
+    <div class="auth-area">
+      <span id="current-user-label" class="user-label"></span>
+      <button id="btn-login-show" class="pill-btn ghost">Login</button>
+      <button id="btn-logout" class="pill-btn ghost hidden">Logout</button>
+      <button id="btn-cart" class="pill-btn cart-btn">
+        <span>Cart</span>
+        <span class="cart-badge" id="cart-count">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="hero hero-secondary">
+      <div class="hero-text">
+        <p class="hero-kicker">Affiliate program</p>
+        <h1>Earn while you help creators discover digital tools</h1>
+        <p class="hero-subtitle">
+          Share your personal link. When friends sign up and purchase, your referral stats update instantly.
+        </p>
+      </div>
+      <div class="hero-showcase small">
+        <div class="floating-card stat-card">
+          <div>
+            <p class="stat-label">Total referrals</p>
+            <p class="stat-value" id="referral-count">0</p>
+          </div>
+          <div>
+            <p class="stat-label">Estimated demo earnings</p>
+            <p class="stat-value">$<span id="referral-earnings">0</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <header class="section-header">
+        <div>
+          <h2>Your affiliate details</h2>
+          <p class="section-subtitle">
+            Copy your link, drop it in your community, and track how many people sign up using your code.
+          </p>
+        </div>
+      </header>
+
+      <div class="grid-2">
+        <div class="card big-card">
+          <h3>Personal link</h3>
+          <p class="muted">
+            Share this link so we can track sign‑ups that come from you. When a new user registers with your code,
+            your referral counter increases.
+          </p>
+          <div class="field-row">
+            <label>Affiliate code</label>
+            <div class="pill-row">
+              <span class="pill" id="affiliate-code">Login required</span>
+            </div>
+          </div>
+          <div class="field-row">
+            <label>Referral link</label>
+            <div class="input-with-btn">
+              <input type="text" id="affiliate-link" readonly />
+              <button id="btn-copy-link" class="pill-btn">Copy</button>
+            </div>
+            <p class="muted small">You can paste this link into social media, Discord servers, or email newsletters.</p>
+          </div>
+        </div>
+
+        <div class="card big-card">
+          <h3>How referrals work (demo)</h3>
+          <ol class="steps">
+            <li>Copy your affiliate link.</li>
+            <li>Open a private / incognito window and visit the link.</li>
+            <li>Register a new account – the referral code is auto‑filled.</li>
+            <li>Your total referrals and demo earnings update on this page.</li>
+          </ol>
+          <p class="muted small">
+            This demo doesn&apos;t send real payouts, but mirrors how a real affiliate system would behave.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- Auth modal -->
+  <div id="auth-modal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <button class="modal-close" id="auth-close">&times;</button>
+      <div class="tabs">
+        <button class="tab-button active" data-tab="login-tab">Login</button>
+        <button class="tab-button" data-tab="register-tab">Register</button>
+      </div>
+
+      <div id="login-tab" class="tab active">
+        <h3>Login to view your stats</h3>
+        <p class="tab-subtitle">Track referrals and share your affiliate code.</p>
+        <form id="login-form">
+          <label>Email
+            <input type="email" id="login-email" required />
+          </label>
+          <label>Password
+            <input type="password" id="login-password" required />
+          </label>
+          <button type="submit" class="primary-btn full-width">Login</button>
+          <p class="form-message" id="login-message"></p>
+        </form>
+      </div>
+
+      <div id="register-tab" class="tab">
+        <h3>Become an affiliate</h3>
+        <p class="tab-subtitle">Register once and your code is ready forever.</p>
+        <form id="register-form">
+          <label>Name
+            <input type="text" id="register-name" required />
+          </label>
+          <label>Email
+            <input type="email" id="register-email" required />
+          </label>
+          <label>Password
+            <input type="password" id="register-password" required minlength="4" />
+          </label>
+          <label>Referral code (optional)
+            <input type="text" id="register-ref" placeholder="Affiliate code from a friend" />
+          </label>
+          <button type="submit" class="primary-btn full-width">Register</button>
+          <p class="form-message" id="register-message"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart sidebar -->
+  <aside id="cart-panel" class="cart-panel hidden">
+    <div class="cart-header">
+      <h3>Your cart</h3>
+      <button id="cart-close" class="icon-btn">&times;</button>
+    </div>
+    <div id="cart-items" class="cart-items"></div>
+    <div class="cart-footer">
+      <div class="cart-total-row">
+        <span>Total</span>
+        <span class="cart-total-amount">$<span id="cart-total">0.00</span></span>
+      </div>
+      <button id="btn-checkout" class="primary-btn full-width">Checkout (demo)</button>
+      <p class="muted small">
+        This is a front‑end only demo. No real payments are processed; purchases are stored locally in your browser.
+      </p>
+      <p class="cart-message" id="cart-message"></p>
+    </div>
+  </aside>
+
+  <script src="script.js"></script>
+</body>
+</html>

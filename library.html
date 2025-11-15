@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>My Library - DigitalHub</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="library">
+  <header class="site-header glassy">
+    <a href="index.html" class="logo">Digital<span>Hub</span></a>
+    <nav class="nav">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="library.html" class="nav-link active">My Library</a>
+      <a href="affiliate.html" class="nav-link">Affiliate</a>
+    </nav>
+    <div class="auth-area">
+      <span id="current-user-label" class="user-label"></span>
+      <button id="btn-login-show" class="pill-btn ghost">Login</button>
+      <button id="btn-logout" class="pill-btn ghost hidden">Logout</button>
+      <button id="btn-cart" class="pill-btn cart-btn">
+        <span>Cart</span>
+        <span class="cart-badge" id="cart-count">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="hero hero-secondary">
+      <div class="hero-text">
+        <p class="hero-kicker">Your digital library</p>
+        <h1>All your purchased downloads in one colorful shelf</h1>
+        <p class="hero-subtitle">
+          Each item includes a unique license key. You can re‑download your files anytime from here.
+        </p>
+      </div>
+      <div class="hero-showcase small">
+        <div class="floating-card gradient-card">
+          <p class="eyebrow">Tip</p>
+          <p class="tiny">
+            Use the same browser &amp; device to keep your library in sync (demo mode using localStorage).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <header class="section-header">
+        <div>
+          <h2>Your items</h2>
+          <p class="section-subtitle">
+            Download license files again or review your keys before activating software or assets.
+          </p>
+        </div>
+        <div class="filters">
+          <label>
+            Filter by type
+            <select id="library-filter-type">
+              <option value="all">All</option>
+              <option value="ebook">E‑book</option>
+              <option value="software">Software / tools</option>
+              <option value="photo">Stock photo</option>
+              <option value="template">Template</option>
+            </select>
+          </label>
+        </div>
+      </header>
+
+      <div id="library-list" class="cards-grid"></div>
+      <div id="library-empty" class="empty-state hidden">
+        <div class="empty-icon">📂</div>
+        <h3>Your shelf is still empty</h3>
+        <p class="muted">
+          Buy a product from the home page and complete a checkout. It will appear here automatically.
+        </p>
+        <a href="index.html" class="primary-btn">Browse products</a>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- Auth modal (same as home) -->
+  <div id="auth-modal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <button class="modal-close" id="auth-close">&times;</button>
+      <div class="tabs">
+        <button class="tab-button active" data-tab="login-tab">Login</button>
+        <button class="tab-button" data-tab="register-tab">Register</button>
+      </div>
+
+      <div id="login-tab" class="tab active">
+        <h3>Welcome back 👋</h3>
+        <p class="tab-subtitle">Log in to see your full digital library.</p>
+        <form id="login-form">
+          <label>Email
+            <input type="email" id="login-email" required />
+          </label>
+          <label>Password
+            <input type="password" id="login-password" required />
+          </label>
+          <button type="submit" class="primary-btn full-width">Login</button>
+          <p class="form-message" id="login-message"></p>
+        </form>
+      </div>
+
+      <div id="register-tab" class="tab">
+        <h3>Create your account ✨</h3>
+        <p class="tab-subtitle">Purchases you make while logged in will appear here.</p>
+        <form id="register-form">
+          <label>Name
+            <input type="text" id="register-name" required />
+          </label>
+          <label>Email
+            <input type="email" id="register-email" required />
+          </label>
+          <label>Password
+            <input type="password" id="register-password" required minlength="4" />
+          </label>
+          <label>Referral code (optional)
+            <input type="text" id="register-ref" placeholder="Affiliate code from a friend" />
+          </label>
+          <button type="submit" class="primary-btn full-width">Register</button>
+          <p class="form-message" id="register-message"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart sidebar -->
+  <aside id="cart-panel" class="cart-panel hidden">
+    <div class="cart-header">
+      <h3>Your cart</h3>
+      <button id="cart-close" class="icon-btn">&times;</button>
+    </div>
+    <div id="cart-items" class="cart-items"></div>
+    <div class="cart-footer">
+      <div class="cart-total-row">
+        <span>Total</span>
+        <span class="cart-total-amount">$<span id="cart-total">0.00</span></span>
+      </div>
+      <button id="btn-checkout" class="primary-btn full-width">Checkout (demo)</button>
+      <p class="muted small">
+        This is a front‑end only demo. No real payments are processed; purchases are stored locally in your browser.
+      </p>
+      <p class="cart-message" id="cart-message"></p>
+    </div>
+  </aside>
+
+  <script src="script.js"></script>
+</body>
+</html>
